@@ -89,13 +89,8 @@ jobs:
 
         run: kos_build_handler.sh automation .github/snippet-exporter/snippet-deployment.json
 
-  # Clean up artifacts after workflow completes
-  cleanup-artifacts:
-    runs-on: ubuntu-latest
-    needs: export-snippets
-    if: always()
-    steps:
       - name: Delete Artifacts
+        if: always()
         uses: geekyeggo/delete-artifact@v5
         with:
           name: tutorial-snippets
