@@ -1,0 +1,77 @@
+name: kos tutorials release
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+jobs:
+  determine_branch:
+    name: Determine Source Branch
+    runs-on: ubuntu-latest
+    outputs:
+      branch: ${{ steps.get_branch.outputs.branch }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Get Tagged Branch
+        id: get_branch
+        run: |
+          TAG_COMMIT=$(git rev-list -n 1 ${{ github.ref_name }})
+          BRANCH=$(git branch -r --contains $TAG_COMMIT | grep -E 'origin/(main|kos1)$' | head -n 1 | sed 's|origin/||' | xargs)
+          echo "branch=$BRANCH" >> $GITHUB_OUTPUT
+          echo "Detected branch: $BRANCH"
+
+  kos_build:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/kosdev-code/kos-buildpublish/kos_builder:dockerimage
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.github_token }}
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ github.repository }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ github.event.repository.name }}
+          lfs: true
+
+      - name: Validate Branch Format
+        id: validate
+        shell: bash
+        run: |
+          BRANCH="${{ needs.determine_branch.outputs.branch }}"
+          if [[ "$BRANCH" =~ ^b([12])\.[0-9]+\.[0-9]+$ ]]; then
+            echo "kos=${BASH_REMATCH[1]}" >> $GITHUB_OUTPUT
+            echo "Branch '$BRANCH' is valid (Studio ${BASH_REMATCH[1]})"
+          else
+            echo "::error::Tag was created on branch '$BRANCH' instead of a release branch (b1.x.x or b2.x.x). Please tag on the correct branch."
+            exit 1
+          fi
+
+      - name: Extract Version
+        run: |
+          echo KOSBUILD_VERSION=${GITHUB_REF#refs/tags/} >> $GITHUB_ENV
+
+      - name: Studio 1 Build and Publish
+        if: steps.validate.outputs.kos == '1'
+        env:
+          KOSBUILD_SECRET_URL: ${{ secrets.KOSBUILD_SECRET_URL }}
+          KOSBUILD_SECRET_PASSWORD: ${{ secrets.KOSBUILD_SECRET_PASSWORD }}
+        working-directory: ./${{ github.event.repository.name }}
+        run: |
+          kos_build_handler.sh automation .github/studio1/release.json
+
+      - name: Studio 2 Build and Publish
+        if: steps.validate.outputs.kos == '2'
+        env:
+          KOSBUILD_SECRET_URL: ${{ secrets.STUDIO2_KOSBUILD_SECRET_URL }}
+          KOSBUILD_SECRET_PASSWORD: ${{ secrets.STUDIO2_KOSBUILD_SECRET_PASSWORD }}
+        working-directory: ./${{ github.event.repository.name }}
+        run: |
+          kos_build_handler.sh automation .github/studio2/release.json

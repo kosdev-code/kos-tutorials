@@ -32,7 +32,7 @@
 
     <modules>
         <module>adapter</module>
-        <module>arduino</module>
+        <module>serial-blink</module>
         <module>dispenser</module>
         <module>rack</module>
         <module>thermostat</module>

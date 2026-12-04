@@ -6,33 +6,33 @@
     {
       "id": "kosdev-tutorial-rack-app",
       "filename": "rack/app/target/tutorial-rack.app-${KOS_STD_VERSION_REGEX}.kab",
-      "artifactstore": "default_artifact_store",
+      "artifactstore": "marketStore",
       "qualifier": "any"
     },
     {
       "id": "kosdev-tutorial-rack-assets",
       "filename": "rack/assets/target/tutorial-rack.assets-${KOS_STD_VERSION_REGEX}.kab",
-      "artifactstore": "default_artifact_store",
+      "artifactstore": "marketStore",
       "qualifier": "any"
     },
 
     {
       "id": "kosdev-tutorial-thermostat",
       "filename": "thermostat/java/thermostat/app/target/tutorial-thermostat.java.thermostat.app-${KOS_STD_VERSION_REGEX}.kab",
-      "artifactstore": "default_artifact_store",
+      "artifactstore": "marketStore",
       "qualifier": "any"
     },
     {
       "id": "kosdev-tutorial-thermostat-simulator",
       "filename": "thermostat/java/simulator/target/tutorial-thermostat.java.simulator-${KOS_STD_VERSION_REGEX}.kab",
-      "artifactstore": "default_artifact_store",
+      "artifactstore": "marketStore",
       "qualifier": "any"
     },
 
     {
       "id": "kosdev-tutorial-arduino",
       "filename": "arduino/java/target/tutorial-arduino.java-${KOS_STD_VERSION_REGEX}.kab",
-      "artifactstore": "default_artifact_store",
+      "artifactstore": "marketStore",
       "qualifier": "any"
     }
   ]

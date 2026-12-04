@@ -5,13 +5,13 @@
     <!-- ====== Basics ==================================================== -->
 
     <parent>
-        <groupId>com.kos.tutorials.arduino</groupId>
-        <artifactId>tutorial-arduino</artifactId>
+        <groupId>com.kos.tutorials.serial-blink</groupId>
+        <artifactId>tutorial-serial-blink</artifactId>
         <version>0.0.0-SNAPSHOT</version>
     </parent>
 
-    <name>tutorial-arduino.java</name>
-    <artifactId>kos-tutorials-arduino-system-app</artifactId>
+    <name>tutorial-serial-blink.java</name>
+    <artifactId>kos-tutorials-serial-blink-system-app</artifactId>
 
     <!-- ====== Dependencies ==================================================== -->
 
@@ -68,7 +68,7 @@
                             <goal>kabtool</goal>
                         </goals>
                         <configuration>
-                            <name>kos-tutorials-arduino-system-app</name>
+                            <name>kos-tutorials-serial-blink-system-app</name>
                             <type>kos.system</type>
                             <content>
                                 <copy>
