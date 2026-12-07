@@ -10,7 +10,7 @@
   "development": {
     "hosts": [
       {
-        "name": "kos-tutorials-thermostat-ui",
+        "name": "tutorials-thermostat-ui",
         "project": "thermostat-ui",
         "port": 4200,
         "type": "cui",

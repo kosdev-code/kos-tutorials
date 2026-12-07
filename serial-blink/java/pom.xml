@@ -11,7 +11,7 @@
     </parent>
 
     <name>tutorial-serial-blink.java</name>
-    <artifactId>kos-tutorials-serial-blink-system-app</artifactId>
+    <artifactId>tutorials-serial-blink-system-app</artifactId>
 
     <!-- ====== Dependencies ==================================================== -->
 
@@ -68,7 +68,7 @@
                             <goal>kabtool</goal>
                         </goals>
                         <configuration>
-                            <name>kos-tutorials-serial-blink-system-app</name>
+                            <name>tutorials-serial-blink-system-app</name>
                             <type>kos.system</type>
                             <content>
                                 <copy>
