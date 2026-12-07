@@ -1,6 +1,6 @@
 {
   "studio2" : true,
-  "default_keyset": "test.kos-dev",
+  "default_keyset": "prod.kos-dev",
   "build_cmd": "./quickbuild.sh",
 
   "artifacts": [
