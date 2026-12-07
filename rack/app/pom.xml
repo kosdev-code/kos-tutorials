@@ -16,7 +16,7 @@
     </parent>
 
     <name>tutorial-rack.app</name>
-    <artifactId>kos-tutorials-rack-system-app</artifactId>
+    <artifactId>tutorials-rack-system-app</artifactId>
 
     <!-- ====== Dependencies ==================================================== -->
 
@@ -90,7 +90,7 @@
                         </goals>
                         <configuration>
                             <type>kos.system</type>
-                            <name>kos-tutorials-rack-system-app</name>
+                            <name>tutorials-rack-system-app</name>
                             <content>
                                 <copy>
                                     <include>descriptor.json</include>

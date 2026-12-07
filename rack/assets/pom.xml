@@ -16,7 +16,7 @@
     </parent>
 
     <name>tutorial-rack.assets</name>
-    <artifactId>kos-tutorials-rack-assets</artifactId>
+    <artifactId>tutorials-rack-assets</artifactId>
 
     <!-- ====== Build ==================================================== -->
 
@@ -34,7 +34,7 @@
                         </goals>
                         <configuration>
                             <type>tutorial.assets</type>
-                            <name>kos-tutorials-rack-assets</name>
+                            <name>tutorials-rack-assets</name>
                             <content>
                                 <copy>
                                     <include>pics</include>
