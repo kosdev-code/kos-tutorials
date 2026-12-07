@@ -1,6 +1,7 @@
 {
   "studio2" : true,
   "default_keyset": "prod.kos-dev",
+  "prebuild_cmd": ".github/release_version_prebuild.sh",
   "build_cmd": "./quickbuild.sh",
 
   "artifacts": [
