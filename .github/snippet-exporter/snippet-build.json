@@ -1,3 +1,4 @@
 {
+  "default_keyset": "test.kos-dev",
   "build_cmd": "./quickbuild.sh"
 }
