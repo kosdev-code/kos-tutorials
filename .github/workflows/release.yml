@@ -20,12 +20,13 @@ jobs:
         id: get_branch
         run: |
           TAG_COMMIT=$(git rev-list -n 1 ${{ github.ref_name }})
-          BRANCH=$(git branch -r --contains $TAG_COMMIT | grep -E 'origin/(main|kos1)$' | head -n 1 | sed 's|origin/||' | xargs)
+          BRANCH=$(git branch -r --contains $TAG_COMMIT | grep -E 'origin/b[12]\.[0-9]+\.x$' | head -n 1 | sed 's|origin/||' | xargs)
           echo "branch=$BRANCH" >> $GITHUB_OUTPUT
           echo "Detected branch: $BRANCH"
 
   kos_build:
     runs-on: ubuntu-latest
+    needs: determine_branch
     container:
       image: ghcr.io/kosdev-code/kos-buildpublish/kos_builder:dockerimage
       credentials:
@@ -46,7 +47,7 @@ jobs:
         shell: bash
         run: |
           BRANCH="${{ needs.determine_branch.outputs.branch }}"
-          if [[ "$BRANCH" =~ ^b([12])\.[0-9]+\.[0-9]+$ ]]; then
+          if [[ "$BRANCH" =~ ^b([12])\.[0-9]+\.x$ ]]; then
             echo "kos=${BASH_REMATCH[1]}" >> $GITHUB_OUTPUT
             echo "Branch '$BRANCH' is valid (Studio ${BASH_REMATCH[1]})"
           else
