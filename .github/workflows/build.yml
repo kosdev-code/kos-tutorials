@@ -28,9 +28,7 @@ jobs:
 
       - name: Studio 2 Build and Publish
         env:
-          # STUDIO_APIKEY: ${{ secrets.STUDIO_APIKEY }}
-          KOSBUILD_SECRET_URL: ${{ secrets.STUDIO2_KOSBUILD_SECRET_URL }}
-          KOSBUILD_SECRET_PASSWORD: ${{ secrets.STUDIO2_KOSBUILD_SECRET_PASSWORD }}
+          STUDIO_APIKEY: ${{ secrets.STUDIO_APIKEY }}
 
         working-directory: ./${{ github.event.repository.name }}
         run: |
