@@ -7,43 +7,43 @@
     {
       "id": "tutorials-serial-blink-system-app",
       "filename": "serial-blink/java/target/tutorials-serial-blink-system-app-${KOS_STD_VERSION_REGEX}.kab",
-      "artifactstore": "defaultMarket",
+      "artifactstore": "defaultMarket-kos-dev",
       "qualifier": "any"
     },
     {
       "id": "tutorials-rack-system-app",
       "filename": "rack/app/target/tutorials-rack-system-app-${KOS_STD_VERSION_REGEX}.kab",
-      "artifactstore": "defaultMarket",
+      "artifactstore": "defaultMarket-kos-dev",
       "qualifier": "any"
     },
     {
       "id": "tutorials-rack-assets",
       "filename": "rack/assets/target/tutorials-rack-assets-${KOS_STD_VERSION_REGEX}.kab",
-      "artifactstore": "defaultMarket",
+      "artifactstore": "defaultMarket-kos-dev",
       "qualifier": "any"
     },
     {
       "id": "tutorials-thermostat-system-app",
       "filename": "thermostat/java/thermostat/app/target/tutorials-thermostat-system-app-${KOS_STD_VERSION_REGEX}.kab",
-      "artifactstore": "defaultMarket",
+      "artifactstore": "defaultMarket-kos-dev",
       "qualifier": "any"
     },
     {
       "id": "tutorials-thermostat-simulator",
       "filename": "thermostat/java/simulator/target/tutorials-thermostat-simulator-${KOS_STD_VERSION_REGEX}.kab",
-      "artifactstore": "defaultMarket",
+      "artifactstore": "defaultMarket-kos-dev",
       "qualifier": "any"
     },
     {
       "id": "tutorials-thermostat-ui",
       "filename": "thermostat/ui/dist/archives/packages/thermostat-ui/tutorials-thermostat-ui.kab",
-      "artifactstore": "defaultMarket",
+      "artifactstore": "defaultMarket-kos-dev",
       "qualifier": "any"
     },
     {
       "id": "tutorials-adapter-system-app",
       "filename": "adapter/java/target/tutorials-adapter-system-app-${KOS_STD_VERSION_REGEX}.kab",
-      "artifactstore": "defaultMarket",
+      "artifactstore": "defaultMarket-kos-dev",
       "qualifier": "any"
     }
   ]
