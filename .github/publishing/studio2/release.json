@@ -36,7 +36,7 @@
     },
     {
       "id": "tutorials-thermostat-ui",
-      "filename": "thermostat/ui/dist/archives/packages/thermostat-ui/kos-tutorials-thermostat-ui.kab",
+      "filename": "thermostat/ui/dist/archives/packages/thermostat-ui/tutorials-thermostat-ui.kab",
       "artifactstore": "defaultMarket",
       "qualifier": "any"
     },
