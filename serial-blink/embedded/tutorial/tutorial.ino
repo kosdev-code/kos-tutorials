@@ -10,7 +10,7 @@
 // event api numbers 
 #define API_EVENT_EXAMPLE 7
 
-// extract-code arduino-s18
+// extract-code arduino-s19
 // the maximum number which can be stored 
 #define MAX_OVERRIDES 4
 
@@ -22,7 +22,7 @@ struct override{
 // and track the current number of overrides and overrides themselves
 uint8_t numOverrides = 0;   
 override overrides[MAX_OVERRIDES];
-// extract-code end arduino-s18
+// extract-code end arduino-s19
 
 // extract-code arduino-s3
 // setup blink using Serial as the transport
@@ -83,7 +83,7 @@ void setup() {
   // extract-code ignore arduino-s4
   // extract-code ignore arduino-s5
   // extract-code ignore arduino-s8
-  // extract-code arduino-s16
+  // extract-code arduino-s17
   // add iface for embedded logging
   blink.addLoggerIface("kondra.arduino", "1", sampleOverrideCallback);
 
@@ -140,6 +140,7 @@ static void handler2(BlinkService *s){
     s->write(receivedString1, msgSize);
 }
 
+// extract-code arduino-s13
 static void handler3(BlinkService *s){
     /* Determine how many bytes you are going to 
     be sending back including both strings, their 
@@ -156,10 +157,10 @@ static void handler3(BlinkService *s){
     s->write(&receivedNum, 4);
 }
 
-// extract-code arduino-s13
+// extract-code arduino-s14
 static void handler4(BlinkService *s){
-  // extract-code arduino-s17
-  // extract-code ignore arduino-s13
+  // extract-code arduino-s18
+  // extract-code ignore arduino-s14
   s->log(4, "intitating handler 4");
 
   int msgSize = strlen(receivedString1) + 1;
@@ -188,7 +189,7 @@ static void handler6(BlinkService *s){
   s->replyError(errCode);
 }
 
-// extract-code arduino-s19
+// extract-code arduino-s20
 /* This is a wrapper class for the log function of blink service.
 This implementation allows for a group name to be attached to the 
 log so that the group names of overrides can be used to filter 
