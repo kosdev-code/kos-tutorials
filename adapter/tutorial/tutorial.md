@@ -2,7 +2,7 @@
 title: Creating and using an Adapter with KOS
 excerpt: Build an adapter with KOS.
 categories: [Adapter]
-tags: [Tutorial]
+tags: [Tutorial, KOS2]
 status: publish
 author: james
 _yoast_wpseo_focuskw: Adapter
@@ -106,7 +106,7 @@ Below is the C program that implements this simple protocol, it will turn the LE
 
 At the top we can see that we pull in two `kos` header files, how did we get these? These are available on any KOS device that has the developer tools flag checked. Developer tools includes a bunch of tools needed for native development, including git, make, gdb, etc. see [Native Development of KOS](https://kosdev.com/articles/native-development-for-kos/). To confirm that your native programs will work on a KOS device you must compile on a KOS device.
 
-With the KOS library we have access to some helper methods, one of which is `kosLog()`, this function will log your statements in a standard way, and can be seen in KOS Studio through the log viewer tool by selecting syslog. Alternatively you can view the logs on the device at `/mnt/datafs/logs/live/syslog*`. 
+With the KOS library we have access to some helper methods, one of which is `kosLog()`, this function will log your statements in a standard way, and can be seen in KOS Studio through the log viewer tool by selecting syslog. Alternatively you can view the logs on the device at `/var/kos/logs/live/syslog*`. 
 
 Great! We have this basic program and can now start integrating BLINK into it so that we can connect from the Arduino to the Java side. Firstly let's create the `blinkClient`, this will be the struct that represents the connection to the Java side, and is used to communicate with the Java side.  Here’s how we can do that and start processing connections from the JVM. 
 
@@ -142,7 +142,7 @@ adapter
 └── ArduinoAdapter
 ```
 
-And you can build a kab by using kabtool on a development machine that has kosStudio installed. 
+And you can build a kab by using kabtool on a development machine that has KOS Studio installed. 
 
 ```bash
 kabtool -b -t kos.adapter -dir adapter -v "0.0.0" arduino-adapter-arm64.kab
