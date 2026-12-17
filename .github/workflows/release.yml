@@ -25,6 +25,7 @@ jobs:
           echo "Detected branch: $BRANCH"
 
   kos_build:
+    name: Tutorials Build
     runs-on: ubuntu-latest
     needs: determine_branch
     container:
